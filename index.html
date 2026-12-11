@@ -10,5 +10,25 @@
   video{width:100%;height:100%;max-height:100vh;object-fit:contain;background:#000}
 </style>
 </head>
-<body><video src="video.mp4" controls playsinline webkit-playsinline preload="metadata" x5-playsinline></video></body>
+<body>
+<video id="v" controls playsinline webkit-playsinline preload="metadata" x5-playsinline></video>
+<script>
+(function(){
+  var srcs = [
+    "https://gcore.jsdelivr.net/gh/yeailk/xiaoyu-video@main/video.mp4",
+    "https://fastly.jsdelivr.net/gh/yeailk/xiaoyu-video@main/video.mp4",
+    "video.mp4"
+  ];
+  var i = 0, v = document.getElementById("v");
+  function next(){
+    if(i >= srcs.length) return;
+    v.src = srcs[i++];
+    v.load();
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  }
+  v.addEventListener("error", next);
+  next();
+})();
+</script>
+</body>
 </html>
